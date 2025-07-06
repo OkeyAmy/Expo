@@ -4,7 +4,7 @@ import { Star } from 'lucide-react';
 const Navbar: React.FC = () => {
   return (
     <nav className="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-4xl z-50">
-      <div className="flex items-center justify-between px-6 py-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full shadow-glass">
+      <div className="flex items-center justify-between px-6 py-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full shadow-glass prismatic-glow">
         {/* Left Icon */}
         <div className="flex items-center glass-hover">
           <Star className="w-6 h-6 text-white/80 hover:text-white transition-colors duration-300" />
