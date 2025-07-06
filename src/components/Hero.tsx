@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
 import RotatingText from './RotatingText';
 
 const Hero: React.FC = () => {
   const [showMainContent, setShowMainContent] = useState(false);
-  const [showVideo2, setShowVideo2] = useState(false);
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
 
   // Controversial phrases for rotating text
   const controversialPhrases = [
@@ -20,10 +21,15 @@ const Hero: React.FC = () => {
     "Burns Exam Ethics"
   ];
 
+  const videos = [
+    "https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751752275/ez6tjn3h64eumz82bnhf.mp4",
+    "https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751804858/ts8xprzw1g7gzlebizoj.mp4"
+  ];
+
   useEffect(() => {
-    // After 8 seconds, fade out video 1 and show video 2
+    // After 8 seconds, move to next video in stack
     const timer1 = setTimeout(() => {
-      setShowVideo2(true);
+      setCurrentVideoIndex(1);
     }, 8000);
 
     // Then fade in the main content
@@ -39,39 +45,51 @@ const Hero: React.FC = () => {
 
   return (
     <div className="relative min-h-screen w-screen overflow-hidden bg-black">
-      {/* Video 1 - Introductory (fades out after 8 seconds) */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ${
-          showVideo2 ? 'opacity-0' : 'opacity-100'
-        }`}
-        style={{ zIndex: 1 }}
-      >
-        <source 
-          src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751752275/ez6tjn3h64eumz82bnhf.mp4" 
-          type="video/mp4" 
-        />
-      </video>
-
-      {/* Video 2 - Interactive Background (fades in after 8 seconds) */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ${
-          showVideo2 ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ zIndex: 2 }}
-      >
-        <source 
-          src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751804858/ts8xprzw1g7gzlebizoj.mp4" 
-          type="video/mp4" 
-        />
-      </video>
+      {/* Video Stack */}
+      <div className="absolute inset-0" style={{ perspective: 1000 }}>
+        <AnimatePresence mode="popLayout">
+          {videos.map((videoSrc, index) => (
+            <motion.div
+              key={index}
+              className="absolute inset-0"
+              initial={false}
+              animate={{
+                rotateZ: index <= currentVideoIndex ? (videos.length - index - 1) * 3 : 0,
+                scale: index <= currentVideoIndex ? 1 + (index * 0.05) - (videos.length * 0.05) : 1,
+                transformOrigin: "50% 50%",
+                zIndex: videos.length - index,
+              }}
+              exit={{
+                rotateZ: 15,
+                scale: 0.8,
+                x: 300,
+                y: -200,
+                opacity: 0,
+                transition: { duration: 0.8, ease: "easeInOut" }
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 200,
+                damping: 25,
+                duration: 0.6
+              }}
+              style={{
+                zIndex: index === currentVideoIndex ? 2 : 1
+              }}
+            >
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
+              >
+                <source src={videoSrc} type="video/mp4" />
+              </video>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
 
       {/* Gradient Overlay for better text readability */}
       <div 
