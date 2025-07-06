@@ -360,4 +360,77 @@
       text-shadow: 0 0 15px hsl(var(--golden-fire-start)), 0 0 30px hsl(var(--golden-fire-end)), 0 0 40px hsl(var(--golden-fire-glow));
     }
   }
+
+  /* Stacked Collapse Animation for Video Transitions */
+  @keyframes stackedCollapse {
+    0% {
+      transform: perspective(1000px) rotateX(0deg) translateZ(0px) scale(1);
+      opacity: 1;
+    }
+    25% {
+      transform: perspective(1000px) rotateX(-5deg) translateZ(-50px) scale(0.95);
+      opacity: 0.9;
+    }
+    50% {
+      transform: perspective(1000px) rotateX(-15deg) translateZ(-100px) scale(0.85);
+      opacity: 0.7;
+    }
+    75% {
+      transform: perspective(1000px) rotateX(-25deg) translateZ(-200px) scale(0.7);
+      opacity: 0.4;
+    }
+    100% {
+      transform: perspective(1000px) rotateX(-45deg) translateZ(-400px) scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  @keyframes stackedCollapseLayer1 {
+    0% {
+      transform: perspective(1000px) rotateX(0deg) translateZ(0px) scale(1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: perspective(1000px) rotateX(-35deg) translateZ(-300px) scale(0.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes stackedCollapseLayer2 {
+    0% {
+      transform: perspective(1000px) rotateX(0deg) translateZ(0px) scale(1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: perspective(1000px) rotateX(-30deg) translateZ(-250px) scale(0.65);
+      opacity: 0;
+    }
+  }
+
+  @keyframes stackedCollapseLayer3 {
+    0% {
+      transform: perspective(1000px) rotateX(0deg) translateZ(0px) scale(1);
+      opacity: 0.4;
+    }
+    100% {
+      transform: perspective(1000px) rotateX(-25deg) translateZ(-200px) scale(0.7);
+      opacity: 0;
+    }
+  }
+
+  .stacked-collapse-main {
+    animation: stackedCollapse 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .stacked-collapse-layer1 {
+    animation: stackedCollapseLayer1 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s forwards;
+  }
+
+  .stacked-collapse-layer2 {
+    animation: stackedCollapseLayer2 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards;
+  }
+
+  .stacked-collapse-layer3 {
+    animation: stackedCollapseLayer3 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s forwards;
+  }
 }

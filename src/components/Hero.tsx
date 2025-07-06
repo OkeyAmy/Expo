@@ -5,6 +5,7 @@ import RotatingText from './RotatingText';
 const Hero: React.FC = () => {
   const [showMainContent, setShowMainContent] = useState(false);
   const [showVideo2, setShowVideo2] = useState(false);
+  const [startStackedCollapse, setStartStackedCollapse] = useState(false);
 
   // Controversial phrases for rotating text
   const controversialPhrases = [
@@ -21,17 +22,23 @@ const Hero: React.FC = () => {
   ];
 
   useEffect(() => {
-    // After 8 seconds, fade out video 1 and show video 2
+    // Start the stacked collapse effect 7 seconds in
+    const startCollapseTimer = setTimeout(() => {
+      setStartStackedCollapse(true);
+    }, 7000);
+
+    // After the collapse animation, show video 2
     const timer1 = setTimeout(() => {
       setShowVideo2(true);
-    }, 8000);
+    }, 8500);
 
     // Then fade in the main content
     const timer2 = setTimeout(() => {
       setShowMainContent(true);
-    }, 9500);
+    }, 10000);
 
     return () => {
+      clearTimeout(startCollapseTimer);
       clearTimeout(timer1);
       clearTimeout(timer2);
     };
@@ -39,14 +46,66 @@ const Hero: React.FC = () => {
 
   return (
     <div className="relative min-h-screen w-screen overflow-hidden bg-black">
-      {/* Video 1 - Introductory (fades out after 8 seconds) */}
+
+      {/* Video 1 - Main layer with stacked collapse effect */}
       <video
         autoPlay
         muted
         loop
         playsInline
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ${
-          showVideo2 ? 'opacity-0' : 'opacity-100'
+          startStackedCollapse ? 'stacked-collapse-main' : ''
+        } ${showVideo2 ? 'opacity-0' : 'opacity-100'}`}
+        style={{ zIndex: 4 }}
+      >
+        <source 
+          src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751752275/ez6tjn3h64eumz82bnhf.mp4" 
+          type="video/mp4" 
+        />
+      </video>
+
+      {/* Stack Layer 1 - Creates the layered effect */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className={`absolute inset-0 w-full h-full object-cover ${
+          startStackedCollapse ? 'stacked-collapse-layer1' : 'opacity-0'
+        }`}
+        style={{ zIndex: 3 }}
+      >
+        <source 
+          src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751752275/ez6tjn3h64eumz82bnhf.mp4" 
+          type="video/mp4" 
+        />
+      </video>
+
+      {/* Stack Layer 2 */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className={`absolute inset-0 w-full h-full object-cover ${
+          startStackedCollapse ? 'stacked-collapse-layer2' : 'opacity-0'
+        }`}
+        style={{ zIndex: 2 }}
+      >
+        <source 
+          src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751752275/ez6tjn3h64eumz82bnhf.mp4" 
+          type="video/mp4" 
+        />
+      </video>
+
+      {/* Stack Layer 3 */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className={`absolute inset-0 w-full h-full object-cover ${
+          startStackedCollapse ? 'stacked-collapse-layer3' : 'opacity-0'
         }`}
         style={{ zIndex: 1 }}
       >
@@ -56,7 +115,7 @@ const Hero: React.FC = () => {
         />
       </video>
 
-      {/* Video 2 - Interactive Background (fades in after 8 seconds) */}
+      {/* Video 2 - Interactive Background (fades in after stack collapse) */}
       <video
         autoPlay
         muted
@@ -65,7 +124,7 @@ const Hero: React.FC = () => {
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ${
           showVideo2 ? 'opacity-100' : 'opacity-0'
         }`}
-        style={{ zIndex: 2 }}
+        style={{ zIndex: 0 }}
       >
         <source 
           src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751804858/ts8xprzw1g7gzlebizoj.mp4" 
@@ -76,7 +135,7 @@ const Hero: React.FC = () => {
       {/* Gradient Overlay for better text readability */}
       <div 
         className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30"
-        style={{ zIndex: 3 }}
+        style={{ zIndex: 10 }}
       ></div>
 
       {/* Main UI Content - fades in after video transition */}
