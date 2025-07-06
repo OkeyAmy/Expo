@@ -2,57 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* EXPO: Liquid Glass Design System
+   Ethereal transparency with soft blur, luminous edges, and interactive depth
+   All colors MUST be HSL for perfect theme consistency
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Expo Core Colors - Ethereal Glass Palette */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Glass Morphism Base Colors */
+    --glass-primary: 0 0% 100%;
+    --glass-secondary: 240 100% 50%;
+    --glass-accent: 270 100% 75%;
+    
+    /* Primary Brand Colors */
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 210 100% 50%;
 
+    /* Secondary Glass Layers */
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 0 0% 10%;
+
+    /* Muted Glass Elements */
+    --muted: 0 0% 100%;
+    --muted-foreground: 0 0% 60%;
+
+    /* Accent Glass Effects */
+    --accent: 270 100% 85%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive States */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Interactive Elements */
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 210 100% 50%;
+
+    /* Popover Glass */
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Card Glass */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Expo Specific Design Tokens */
+    --glass-blur-light: 10px;
+    --glass-blur-medium: 20px;
+    --glass-blur-heavy: 40px;
+    
+    /* Luminous Glow Effects */
+    --glow-primary: 0 0 20px hsla(210, 100%, 50%, 0.6);
+    --glow-secondary: 0 0 15px hsla(270, 100%, 75%, 0.4);
+    --glow-accent: 0 0 25px hsla(0, 0%, 100%, 0.3);
+    
+    /* Ethereal Shadows */
+    --shadow-glass: 0 10px 30px -5px hsla(0, 0%, 0%, 0.3);
+    --shadow-glow: 0 0 40px hsla(210, 100%, 50%, 0.2);
+    --shadow-intense: 0 20px 60px -10px hsla(0, 0%, 0%, 0.4);
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Border Radius System */
+    --radius: 1rem;
+    --radius-glass: 1rem;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Transition Timing */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-ethereal: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 100%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 100%;
+    --sidebar-ring: 210 100% 50%;
   }
 
   .dark {
@@ -100,6 +130,202 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-hidden;
+  }
+  
+  html {
+    @apply overflow-hidden;
+  }
+}
+
+/* EXPO: Custom Font Families */
+@layer base {
+  .font-libre-caslon {
+    font-family: 'Libre Caslon Text', serif;
+  }
+  
+  .font-manrope {
+    font-family: 'Manrope', sans-serif;
+  }
+}
+
+/* EXPO: Liquid Glass Morphism Utilities */
+@layer components {
+  /* Glass Base Layers */
+  .glass-primary {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+    box-shadow: var(--shadow-glass), var(--glow-primary);
+  }
+  
+  .glass-secondary {
+    @apply bg-white/15 backdrop-blur-lg border border-white/30;
+    box-shadow: var(--shadow-glass), var(--glow-secondary);
+  }
+  
+  .glass-intense {
+    @apply bg-white/20 backdrop-blur-xl border border-white/40;
+    box-shadow: var(--shadow-intense), var(--glow-accent);
+  }
+  
+  /* Interactive Glass States */
+  .glass-hover {
+    transition: var(--transition-smooth);
+  }
+  
+  .glass-hover:hover {
+    @apply scale-105;
+    box-shadow: var(--shadow-intense), var(--glow-primary);
+  }
+  
+  /* Glass Buttons */
+  .glass-button {
+    @apply glass-primary glass-hover rounded-2xl px-6 py-3 font-manrope font-medium text-sm text-white/90;
+    transition: var(--transition-ethereal);
+  }
+  
+  .glass-button:hover {
+    @apply bg-white/20 text-white;
+  }
+  
+  .glass-button:active {
+    @apply scale-98;
+  }
+  
+  /* Prismatic Glow Effect */
+  .prismatic-glow {
+    position: relative;
+  }
+  
+  .prismatic-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(45deg, 
+      hsla(210, 100%, 50%, 0.8),
+      hsla(270, 100%, 75%, 0.6),
+      hsla(0, 100%, 50%, 0.4),
+      hsla(60, 100%, 50%, 0.6),
+      hsla(210, 100%, 50%, 0.8)
+    );
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+    opacity: 0;
+    transition: var(--transition-ethereal);
+  }
+  
+  .prismatic-glow:hover::before {
+    opacity: 1;
+    animation: prismatic-pulse 2s ease-in-out infinite;
+  }
+  
+  /* Cursor Shimmer Effect */
+  .cursor-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .cursor-shimmer::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, hsla(0, 0%, 100%, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0;
+    transition: var(--transition-smooth);
+  }
+  
+  .cursor-shimmer:hover::after {
+    opacity: 1;
+  }
+}
+
+/* EXPO: Ethereal Animations */
+@layer utilities {
+  @keyframes ethereal-fade-in {
+    0% {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  @keyframes prismatic-pulse {
+    0%, 100% {
+      opacity: 0.8;
+      filter: hue-rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      filter: hue-rotate(90deg);
+    }
+  }
+  
+  @keyframes liquid-ripple {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+  
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: var(--shadow-glass), var(--glow-primary);
+    }
+    50% {
+      box-shadow: var(--shadow-intense), var(--glow-accent);
+    }
+  }
+  
+  @keyframes typing {
+    0% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    10% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    90% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  }
+  
+  .animate-ethereal-fade-in {
+    animation: ethereal-fade-in 1s ease-out forwards;
+  }
+  
+  .animate-prismatic-pulse {
+    animation: prismatic-pulse 2s ease-in-out infinite;
+  }
+  
+  .animate-liquid-ripple {
+    animation: liquid-ripple 0.6s ease-out;
+  }
+  
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+  
+  .animate-typing {
+    animation: typing 3s ease-in-out infinite;
   }
 }
