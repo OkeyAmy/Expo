@@ -125,7 +125,7 @@ const Hero: React.FC = () => {
               className="text-sm uppercase tracking-widest text-white/60 font-manrope"
               style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
             >
-              FIELD ENTRY CHAPTER ONE
+              SUBMIT WITHOUT READING ANYTHING 
             </div>
             
             {/* Copyright - Bottom positioned */}
