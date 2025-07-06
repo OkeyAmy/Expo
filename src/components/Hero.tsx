@@ -9,15 +9,15 @@ const Hero: React.FC = () => {
   // Controversial phrases for rotating text
   const controversialPhrases = [
     "Snitches On Exams",
-    "→ Mocks Your Lecturer",
-    "→ Cheats With Class",
-    "→ Graduates The Lazy",
-    "→ Bribes The Algorithm",
-    "→ Shames First Class",
-    "→ Exposes Your Notes",
-    "→ Crashes The Faculty",
-    "→ Leads Cheaters Club",
-    "→ Burns Exam Ethics"
+    "Mocks Your Lecturer",
+    "Cheats With Class",
+    "Graduates The Lazy",
+    "Bribes The Algorithm",
+    "Shames First Class",
+    "Exposes Your Notes",
+    "Crashes The Faculty",
+    "Leads Cheaters Club",
+    "Burns Exam Ethics"
   ];
 
   useEffect(() => {
