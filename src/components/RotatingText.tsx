@@ -24,7 +24,7 @@ const RotatingText: React.FC<RotatingTextProps> = ({
         const timeout = setTimeout(() => {
           setDisplayText(currentPhrase.slice(0, charIndex + 1));
           setCharIndex(charIndex + 1);
-        }, 50); // Typing speed
+        }, 120); // Typing speed - slower for intentional feel
         return () => clearTimeout(timeout);
       } else {
         // Finished typing, wait then start erasing
@@ -52,7 +52,7 @@ const RotatingText: React.FC<RotatingTextProps> = ({
     <span className={`inline-block relative ${className}`}>
       <span className="inline-block min-w-[1ch]">
         {displayText}
-        <span className="animate-pulse ml-1 text-primary">|</span>
+        <span className="golden-flame-cursor ml-1">|</span>
       </span>
     </span>
   );

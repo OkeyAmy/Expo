@@ -9,15 +9,15 @@ const Hero: React.FC = () => {
   // Controversial phrases for rotating text
   const controversialPhrases = [
     "Snitches On Exams",
-    "Mocks Your Lecturer", 
-    "Cheats With Class",
-    "Graduates The Lazy",
-    "Bribes The Algorithm",
-    "Shames First Class",
-    "Exposes Your Notes",
-    "Crashes The Faculty",
-    "Leads Cheaters Club",
-    "Burns Exam Ethics"
+    "→ Mocks Your Lecturer",
+    "→ Cheats With Class",
+    "→ Graduates The Lazy",
+    "→ Bribes The Algorithm",
+    "→ Shames First Class",
+    "→ Exposes Your Notes",
+    "→ Crashes The Faculty",
+    "→ Leads Cheaters Club",
+    "→ Burns Exam Ethics"
   ];
 
   useEffect(() => {
@@ -101,14 +101,14 @@ const Hero: React.FC = () => {
                 <span>EXPO:&nbsp;</span>
                 <RotatingText 
                   phrases={controversialPhrases}
-                  rotationInterval={2500}
-                  className="text-primary"
+                  rotationInterval={3500}
+                  className="text-golden-fire"
                 />
               </h1>
 
               {/* Subtitle */}
               <p className="font-manrope text-base font-normal text-white/80 mb-8 max-w-lg leading-relaxed">
-                With Expo, every question becomes an opportunity, every challenge a stepping stone to unparalleled success. Your future, unwritten by mere rules.
+                With Expo, First Class is just branding. A title for those who still read. Real brilliance doesn't study. It automates the outcome.
               </p>
 
               {/* CTA Button */}

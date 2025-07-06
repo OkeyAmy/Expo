@@ -22,6 +22,11 @@
     --primary: 210 100% 50%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 210 100% 50%;
+    
+    /* Golden Fire Colors */
+    --golden-fire-start: 51 100% 50%; /* Gold #FFD700 */
+    --golden-fire-end: 16 100% 50%;   /* Lava Orange #FF4500 */
+    --golden-fire-glow: 45 100% 60%;
 
     /* Secondary Glass Layers */
     --secondary: 0 0% 100%;
@@ -327,5 +332,32 @@
   
   .animate-typing {
     animation: typing 3s ease-in-out infinite;
+  }
+  
+  /* Golden Fire Text Gradient */
+  .text-golden-fire {
+    background: linear-gradient(135deg, hsl(var(--golden-fire-start)), hsl(var(--golden-fire-end)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px hsla(var(--golden-fire-glow), 0.4);
+  }
+  
+  /* Golden Flame Cursor */
+  .golden-flame-cursor {
+    color: hsl(var(--golden-fire-start));
+    text-shadow: 0 0 10px hsl(var(--golden-fire-start)), 0 0 20px hsl(var(--golden-fire-end));
+    animation: flame-flicker 1.5s ease-in-out infinite alternate;
+  }
+  
+  @keyframes flame-flicker {
+    0% {
+      opacity: 0.8;
+      text-shadow: 0 0 10px hsl(var(--golden-fire-start)), 0 0 20px hsl(var(--golden-fire-end));
+    }
+    100% {
+      opacity: 1;
+      text-shadow: 0 0 15px hsl(var(--golden-fire-start)), 0 0 30px hsl(var(--golden-fire-end)), 0 0 40px hsl(var(--golden-fire-glow));
+    }
   }
 }

@@ -71,6 +71,12 @@ export default {
 					primary: 'hsl(var(--glass-primary))',
 					secondary: 'hsl(var(--glass-secondary))',
 					accent: 'hsl(var(--glass-accent))',
+				},
+				// Golden Fire Colors
+				'golden-fire': {
+					start: 'hsl(var(--golden-fire-start))',
+					end: 'hsl(var(--golden-fire-end))',
+					glow: 'hsl(var(--golden-fire-glow))',
 				}
 			},
 			backdropBlur: {
