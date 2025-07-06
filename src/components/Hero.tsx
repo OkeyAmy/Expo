@@ -95,7 +95,7 @@ const Hero: React.FC = () => {
         <div className="flex min-h-screen">
           {/* Left Side - Main Text Content */}
           <div className="flex-1 flex items-center">
-            <div className="max-w-2xl px-8 pt-32">
+            <div className="max-w-2xl px-8 pt-20">
               {/* Main Title with Rotating Text */}
               <h1 className="font-libre-caslon text-6xl font-light tracking-tight leading-[1.1] text-white mb-6">
                 <span>EXPO:&nbsp;</span>
@@ -119,17 +119,17 @@ const Hero: React.FC = () => {
           </div>
 
           {/* Right Side - Decorative Elements */}
-          <div className="flex-shrink-0 flex flex-col justify-between items-end p-8 pt-32">
-            {/* Vertical Label */}
+          <div className="flex-shrink-0 flex flex-col justify-center items-end p-8 min-h-screen">
+            {/* Vertical Label - Centered */}
             <div 
               className="text-sm uppercase tracking-widest text-white/60 font-manrope"
               style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
             >
               FIELD ENTRY CHAPTER ONE
             </div>
-
-            {/* Copyright */}
-            <div className="text-xs text-white/60 font-manrope">
+            
+            {/* Copyright - Bottom positioned */}
+            <div className="absolute bottom-8 right-8 text-xs text-white/60 font-manrope">
               ©Expo
             </div>
           </div>
