@@ -12,10 +12,10 @@ const Hero: React.FC = () => {
   const controversialPhrases = [
     "Snitches On Exams",
     "Mocks Your Lecturer",
+    "Shames First Class",
     "Cheats With Class",
     "Graduates The Lazy",
     "Bribes The Algorithm",
-    "Shames First Class",
     "Exposes Your Notes",
     "Crashes The Faculty",
     "Leads Cheaters Club",
