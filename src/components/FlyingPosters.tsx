@@ -22,7 +22,7 @@ const FlyingPosters: React.FC<FlyingPostersProps> = ({ children, isActive, onCom
   }, [isActive, onComplete]);
 
   return (
-    <div className="relative w-full h-full">
+    <div className="absolute inset-0 w-full h-full">
       <div
         className={`
           absolute inset-0 w-full h-full
