@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './Navbar';
 import RotatingText from './RotatingText';
-import FlyingPosters from './FlyingPosters';
 
 const Hero: React.FC = () => {
   const [showMainContent, setShowMainContent] = useState(false);
@@ -22,15 +21,15 @@ const Hero: React.FC = () => {
   ];
 
   useEffect(() => {
-    // After 6 seconds, fade out video 1 and show video 2
+    // After 8 seconds, fade out video 1 and show video 2
     const timer1 = setTimeout(() => {
       setShowVideo2(true);
-    }, 6000);
+    }, 8000);
 
     // Then fade in the main content
     const timer2 = setTimeout(() => {
       setShowMainContent(true);
-    }, 7500);
+    }, 9500);
 
     return () => {
       clearTimeout(timer1);
@@ -40,24 +39,24 @@ const Hero: React.FC = () => {
 
   return (
     <div className="relative min-h-screen w-screen overflow-hidden bg-black">
-      {/* Video 1 - Introductory (flying poster effect) */}
-      <FlyingPosters isActive={showVideo2} onComplete={() => {}}>
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover duration-[1500ms]"
-          style={{ zIndex: 1 }}
-        >
-          <source 
-            src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751888814/ez6tjn3h64eumz82bnhf.mp4" 
-            type="video/mp4" 
-          />
-        </video>
-      </FlyingPosters>
+      {/* Video 1 - Introductory (fades out after 8 seconds) */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[3000ms] ${
+          showVideo2 ? 'opacity-0' : 'opacity-100'
+        }`}
+        style={{ zIndex: 1 }}
+      >
+        <source 
+          src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751888814/ez6tjn3h64eumz82bnhf.mp4" 
+          type="video/mp4" 
+        />
+      </video>
 
-      {/* Video 2 - Interactive Background (fades in after 6 seconds) */}
+      {/* Video 2 - Interactive Background (fades in after 8 seconds) */}
       <video
         autoPlay
         muted
