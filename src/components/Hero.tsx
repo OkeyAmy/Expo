@@ -51,7 +51,7 @@ const Hero: React.FC = () => {
         style={{ zIndex: 1 }}
       >
         <source 
-          src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751752275/ez6tjn3h64eumz82bnhf.mp4" 
+          src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751888814/ez6tjn3h64eumz82bnhf.mp4" 
           type="video/mp4" 
         />
       </video>
