@@ -45,7 +45,7 @@ const Hero: React.FC = () => {
         muted
         loop
         playsInline
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1000ms] ${
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[500ms] ${
           showVideo2 ? 'opacity-0' : 'opacity-100'
         }`}
         style={{ zIndex: 1 }}
