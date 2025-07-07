@@ -24,7 +24,7 @@ const Hero: React.FC = () => {
     // After 8 seconds, fade out video 1 and show video 2
     const timer1 = setTimeout(() => {
       setShowVideo2(true);
-    }, 6000);
+    }, 2000);
 
     // Then fade in the main content
     const timer2 = setTimeout(() => {
