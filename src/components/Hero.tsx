@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './Navbar';
 import RotatingText from './RotatingText';
+import FlyingPosters from './FlyingPosters';
 
 const Hero: React.FC = () => {
   const [showMainContent, setShowMainContent] = useState(false);
   const [showVideo2, setShowVideo2] = useState(false);
+  const [startFlyingEffect, setStartFlyingEffect] = useState(false);
 
   // Controversial phrases for rotating text
   const controversialPhrases = [
@@ -21,42 +23,52 @@ const Hero: React.FC = () => {
   ];
 
   useEffect(() => {
-    // After 8 seconds, fade out video 1 and show video 2
+    // After 6.5 seconds, start the flying poster effect
     const timer1 = setTimeout(() => {
+      setStartFlyingEffect(true);
+    }, 6500);
+
+    // Show video 2 after 7 seconds
+    const timer2 = setTimeout(() => {
       setShowVideo2(true);
-    }, 1000);
+    }, 7000);
 
     // Then fade in the main content
-    const timer2 = setTimeout(() => {
+    const timer3 = setTimeout(() => {
       setShowMainContent(true);
-    }, 9500);
+    }, 7500);
 
     return () => {
       clearTimeout(timer1);
       clearTimeout(timer2);
+      clearTimeout(timer3);
     };
   }, []);
 
   return (
     <div className="relative min-h-screen w-screen overflow-hidden bg-black">
-      {/* Video 1 - Introductory (fades out after 8 seconds) */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[500ms] ${
-          showVideo2 ? 'opacity-0' : 'opacity-100'
-        }`}
-        style={{ zIndex: 1 }}
+      {/* Video 1 - Introductory with Flying Poster Effect */}
+      <FlyingPosters 
+        isActive={startFlyingEffect}
+        onComplete={() => {
+          // Optional: Handle completion of flying animation
+        }}
       >
-        <source 
-          src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751888814/ez6tjn3h64eumz82bnhf.mp4" 
-          type="video/mp4" 
-        />
-      </video>
+        <video
+          autoPlay
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ zIndex: 1 }}
+        >
+          <source 
+            src="https://res.cloudinary.com/dcpqpjhuv/video/upload/v1751888814/ez6tjn3h64eumz82bnhf.mp4" 
+            type="video/mp4" 
+          />
+        </video>
+      </FlyingPosters>
 
-      {/* Video 2 - Interactive Background (fades in after 8 seconds) */}
+      {/* Video 2 - Interactive Background (fades in after 5 seconds) */}
       <video
         autoPlay
         muted
