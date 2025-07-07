@@ -15,7 +15,7 @@ const FlyingPosters: React.FC<FlyingPostersProps> = ({ children, isActive, onCom
       // Complete the animation after the transition duration
       const timer = setTimeout(() => {
         onComplete?.();
-      }, 1200); // Duration of the flying animation
+      }, 3000); // Duration of the flying animation
       
       return () => clearTimeout(timer);
     }
