@@ -22,15 +22,15 @@ const Hero: React.FC = () => {
   ];
 
   useEffect(() => {
-    // After 8 seconds, fade out video 1 and show video 2
+    // After 6 seconds, fade out video 1 and show video 2
     const timer1 = setTimeout(() => {
       setShowVideo2(true);
-    }, 8000);
+    }, 6000);
 
     // Then fade in the main content
     const timer2 = setTimeout(() => {
       setShowMainContent(true);
-    }, 9500);
+    }, 7500);
 
     return () => {
       clearTimeout(timer1);
@@ -57,7 +57,7 @@ const Hero: React.FC = () => {
         </video>
       </FlyingPosters>
 
-      {/* Video 2 - Interactive Background (fades in after 8 seconds) */}
+      {/* Video 2 - Interactive Background (fades in after 6 seconds) */}
       <video
         autoPlay
         muted
