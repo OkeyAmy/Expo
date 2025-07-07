@@ -24,7 +24,7 @@ const Hero: React.FC = () => {
     // After 8 seconds, fade out video 1 and show video 2
     const timer1 = setTimeout(() => {
       setShowVideo2(true);
-    }, 8000);
+    }, 6000);
 
     // Then fade in the main content
     const timer2 = setTimeout(() => {
@@ -45,7 +45,7 @@ const Hero: React.FC = () => {
         muted
         loop
         playsInline
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[3000ms] ${
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1000ms] ${
           showVideo2 ? 'opacity-0' : 'opacity-100'
         }`}
         style={{ zIndex: 1 }}
